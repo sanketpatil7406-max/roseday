@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-y: auto;
+    background: radial-gradient(circle at top, #2a0015, #000);
+    font-family: 'Georgia', serif;
+    color: #ffe3f0;
+}
+
+
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding-top: 40px;
+}
+
+h1 {
+    color: #ff5fa2;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    opacity: 0.85;
+}
+
+/* ROSE */
+.rose {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    margin: 40px auto;
+}
+
+.petal {
+    position: absolute;
+    width: 120px;
+    height: 160px;
+    background: linear-gradient(135deg, #ff5fa2, #b3005e);
+    border-radius: 60% 60% 60% 60%;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 95, 162, 0.8);
+    transition: transform 0.4s;
+}
+
+.petal:hover {
+    transform: scale(1.08);
+}
+
+/* Petal placement */
+.p1 { top: 0; left: 100px; }
+.p2 { top: 40px; left: 180px; transform: rotate(45deg); }
+.p3 { top: 120px; left: 200px; transform: rotate(90deg); }
+.p4 { top: 200px; left: 160px; transform: rotate(135deg); }
+.p5 { top: 220px; left: 100px; transform: rotate(180deg); }
+.p6 { top: 200px; left: 20px; transform: rotate(225deg); }
+.p7 { top: 120px; left: 0; transform: rotate(270deg); }
+.p8 { top: 40px; left: 20px; transform: rotate(315deg); }
+
+.center {
+    position: absolute;
+    top: 120px;
+    left: 120px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #ff9acb, #8b003f);
+    border-radius: 50%;
+    box-shadow: 0 0 35px #ff5fa2;
+}
+
+/* MESSAGE BOX */
+.message-box {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 20px;
+    font-size: 20px;
+    line-height: 1.7;
+    box-shadow: 0 0 30px rgba(255, 95, 162, 0.5);
+}
+
+/* GLOWING BUTTON */
+.glow-btn {
+    margin-top: 30px;
+    padding: 18px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff5fa2, #b3005e);
+    color: white;
+    box-shadow: 0 0 25px rgba(255, 95, 162, 0.9);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 20px rgba(255, 95, 162, 0.6); }
+    50% { box-shadow: 0 0 40px rgba(255, 95, 162, 1); }
+    100% { box-shadow: 0 0 20px rgba(255, 95, 162, 0.6); }
+}
+
+/* FINAL MESSAGE */
+.final-message {
+    max-width: 700px;
+    margin: 40px auto;
+    font-size: 20px;
+    line-height: 1.8;
+    display: none;
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* FALLING PETALS */
+.falling-petal {
+    position: fixed;
+    top: -50px;
+    width: 20px;
+    height: 30px;
+    background: linear-gradient(135deg, #ff5fa2, #b3005e);
+    border-radius: 60% 60% 60% 60%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="Gulabi Aankhen _ Atif Aslam _ Guitar InstrumentalTabs.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" onclick="playMusic()">
+    <h1>Happy Rose Day ❤️</h1>
+    <p class="subtitle">Each petal holds a reason why I love you</p>
+
+    <div class="rose">
+        <div class="petal p1" onclick="showMessage(0)"></div>
+        <div class="petal p2" onclick="showMessage(1)"></div>
+        <div class="petal p3" onclick="showMessage(2)"></div>
+        <div class="petal p4" onclick="showMessage(3)"></div>
+        <div class="petal p5" onclick="showMessage(4)"></div>
+        <div class="petal p6" onclick="showMessage(5)"></div>
+        <div class="petal p7" onclick="showMessage(6)"></div>
+        <div class="petal p8" onclick="showMessage(7)"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="message-box" id="message">
+        Touch a petal and read my heart 🌹
+    </div>
+
+    <button class="glow-btn" onclick="showFinal()">
+        Aksha, Will you always be my rose? 🌹
+    </button>
+
+    <div class="final-message" id="finalMessage">
+        <p>
+            I still remember the first rose I gave you on the 10th of December, after we got into a relationship, not knowing that in that small moment,my feelings would quietly grow even deeper. 
+            Since then, every rose reminds me of you, especially your eyes, which feel just like roses themselves—deep, beautiful, and impossible to look away from. Sometimes I feel like your eyes bloom the way a rose does, 
+            slowly and gracefully, revealing more beauty the longer I stay. I once played that silly little game of “she loves me, she loves me not” with a rose, but no matter how many times I tried, it always ended the same way—she loves me. 
+            Maybe that rose already knew what my heart had accepted long ago.You are like a rose in my life, not just because of your beauty, but because of the care and warmth you carry within you. 
+            Just like a rose, you are soft yet strong, gentle yet powerful in your presence. Loving you feels like holding a rose—something precious that I want to cherish carefully, never taking for granted. 
+            You have thorns too, like every rose does, but even those remind me that love is real, honest, and worth protecting. With every passing day, my love for you continues to grow, petal by petal. 
+            And just like that first rose I gave you, my feelings for you remain simple, sincere, and forever yours.<br><br>
+
+My bubu,<br>
+            I don’t know what tomorrow holds, but I know one thing —  
+            I want every tomorrow to have you in it.  
+            <br>
+            Through everything, I choose you.  
+            Always. ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+const messages = [
+    "I love you, Aksha, because your cuteness lights up my world, and your eyes hold a beauty I have never seen anywhere else.",
+    "I love you, Aksha, because your heart always leans toward helping others, even when no one asks you to.",
+    "I love you, Aksha, because you see the world through kindness, always trying to understand it from another soul’s perspective.",
+    "I love you, Aksha, because your care and love flow so naturally to everyone around you.",
+    "I love you, Aksha, because you face problems with courage and calm, and you always find a way to make things better.",
+    "I love you, Aksha, because you hold on to people with your heart and never let love slip away easily.",
+    "I love you, Aksha, because the respect you carry for your family and friends speaks louder than words.",
+    "I love you, Aksha, because you are expressive, full of life, and your energy brings warmth wherever you go."
+];
+
+let musicStarted = false;
+
+function playMusic() {
+    if (!musicStarted) {
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.4;
+        music.play();
+        musicStarted = true;
+    }
+}
+
+function showMessage(i) {
+    document.getElementById("message").innerText = messages[i];
+}
+
+function showFinal() {
+    document.getElementById("finalMessage").style.display = "block";
+    document.querySelector(".glow-btn").style.display = "none";
+}
+
+/* Falling petals */
+for (let i = 0; i < 35; i++) {
+    const petal = document.createElement("div");
+    petal.className = "falling-petal";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = 6 + Math.random() * 6 + "s";
+    petal.style.opacity = Math.random();
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
